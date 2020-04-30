@@ -51,3 +51,4 @@ Plugins:
     My4thVariable:
       Is-Awesome: true
 ```
+**NOTE:** For this example, you see `MYPLUGIN` in the file. This will be replaced with your plugins name (in all capitals) that is received from the `this` instance shown in our example.
