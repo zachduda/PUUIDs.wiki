@@ -4,7 +4,9 @@ PUUIDs uses a "handshake" from your plugin to confirm that you are reading/writi
 public void onEnable() {
     // This if statement ensures we don't try to connect if PUUIDs is disabled.
     if(getServer().getPluginManager().isPluginEnabled("PUUIDs") {
+
          PUUIDs.connect(this, APIVersion.V3);
+
                   // APIVersion should always be the highest number available.
                   // This ensures compatibility between your plugin & PUUIDs
                   // If this number is not the latest, your plugin may not run.
