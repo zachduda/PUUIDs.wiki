@@ -1,4 +1,3 @@
-# Recording & Getting Player Data
 The primary focus of PUUIDs is getting and storing data on individual players asynchronously. When a player joins your server, PUUIDs will immediately create a **Data File** for them. This file by default stores the following values:
 * UUID
 * IP Address
