@@ -6,7 +6,8 @@ The primary focus of PUUIDs is getting and storing data on individual players as
 * Username
 * Total Time Played (in seconds)
 Here what a default player file looks like:
-```UUID: 6191ff85-e092-4e9a-94bd-63df409c2079
+```yaml
+UUID: 6191ff85-e092-4e9a-94bd-63df409c2079
 IP: 12.345.678.90
 Username: zach_attack
 Last-On: 1587855153569
