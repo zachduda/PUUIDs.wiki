@@ -5,7 +5,7 @@ public void onEnable() {
     // This if statement ensures we don't try to connect if PUUIDs is disabled.
     if(getServer().getPluginManager().isPluginEnabled("PUUIDs") {
 
-         PUUIDs.connect(this, APIVersion.V3);
+         PUUIDs.connect(this, APIVersion.V4);
 
                   // APIVersion should always be the highest number available.
                   // This ensures compatibility between your plugin & PUUIDs
