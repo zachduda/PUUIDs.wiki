@@ -1,6 +1,8 @@
 Getting started with asynchronous per-player data has never been easier!
 
-**Missing some documentation?** Try looking at the Java-Docs for a better run through: [PUUIDs.java](https://github.com/zachduda/PUUIDs/blob/master/src/com/zachduda/puuids/api/PUUIDS.java)
+**Missing some documentation?** Try looking at the Java-Docs for a better run through: **[PUUIDs.java](https://github.com/zachduda/PUUIDs/blob/master/src/com/zachduda/puuids/api/PUUIDS.java)**
+
+
 PUUIDs works by taking all requests to save a file and organizing it into a neat queue. This queue runs on an asynchronous timer that is kept off the main game thread to avoid lagging the server. Each time the timer passes around (usually once every second), a handful of saves will be written to the file. Each plugin has their data stored separately, and each file is saved per user.
 
 The basics are connecting, getting, and setting.
