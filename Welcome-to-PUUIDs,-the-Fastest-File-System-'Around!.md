@@ -1,6 +1,17 @@
-Getting started with asynchronous per-player data has never been easier!
+File saving on a Minecraft has three ways of saving files: Sync, Async, and PUUIDs:
+| Features      | Synchronous   | Asynchronous  | PUUIDs        |
+| ------------- | ------------- | ------------- | ------------- |
+| Low Latency Read/Writes   | ✅            | ❌             | ✅            |
+| Overwrite Safe | ✅  | ❌   | ✅  |
+| Preserves Order | ✅ | ❌   | ✅  |
+| Saves Order | ✅  | ❌   | ✅  |
+| Multithread Saving (Better TPS) | ❌  | ✅    | ✅  |
+| Intuitive API | ❌  | ❌   | ✅  |
+| Per-Player Defaults | ❌  | ❌   | ✅  |
+| Smart Queuing System | ❌  | ❌   | ✅  |
 
-**Missing some documentation?** Try looking at the Java-Docs for a better run through: **[PUUIDs.java](https://github.com/zachduda/PUUIDs/blob/master/src/com/zachduda/puuids/api/PUUIDS.java)**
+
+**Looking for more documentation?** Try looking at the Java-Docs for a better run through: **[PUUIDs.java](https://github.com/zachduda/PUUIDs/blob/master/src/com/zachduda/puuids/api/PUUIDS.java)**
 
 
 PUUIDs works by taking all requests to save a file and organizing it into a neat queue. This queue runs on an asynchronous timer that is kept off the main game thread to avoid lagging the server. Each time the timer passes around (usually once every second), a handful of saves will be written to the file. Each plugin has their data stored separately, and each file is saved per user.
