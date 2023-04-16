@@ -9,7 +9,7 @@ Lots of developers waste their time making a file system for each of their plugi
 | Low Latency Read/Writes   | ✅            | ❌             | ✅            |
 | Overwrite Safe | ✅  | ❌   | ✅  |
 | Preserves Order | ✅ | ❌   | ✅  |
-| Saves Order | ✅  | ❌   | ✅  |
+| Assigns Task IDs | ✅  | ❌   | ✅  |
 | Multithread Saving (Better TPS) | ❌  | ✅    | ✅  |
 | Intuitive API | ❌  | ❌   | ✅  |
 | Per-Player Defaults | ❌  | ❌   | ✅  |
