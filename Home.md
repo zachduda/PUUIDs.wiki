@@ -1,5 +1,5 @@
 # Welcome to PUUIDs!
-**The fastest, easiest per-player file system 'around!**
+**PUUIDs is the fastest, easiest per-player file system 'around! The best part about it? No boilerplate, no clean-up, and 100% thread safe read/writing without the hassle.**
 
 ## Why PUUIDs?
 | Features      | Synchronous   | Asynchronous  | PUUIDs        |
