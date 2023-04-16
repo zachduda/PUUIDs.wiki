@@ -1,5 +1,6 @@
 # Welcome to PUUIDs!
-## The fastest, easiest per-player file system 'around!
+**The fastest, easiest per-player file system 'around!**
+
 
 File saving on a Minecraft has three ways of saving files: Sync, Async, and PUUIDs:
 | Features      | Synchronous   | Asynchronous  | PUUIDs        |
