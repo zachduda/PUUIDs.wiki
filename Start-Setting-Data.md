@@ -3,7 +3,7 @@ PUUIDs uses a "handshake" from your plugin to confirm that you are reading/writi
 ```java
 public void onEnable() {
     // This if statement ensures we don't try to connect if PUUIDs is disabled.
-    if(getServer().getPluginManager().isPluginEnabled("PUUIDs") {
+    if(getServer().getPluginManager().isPluginEnabled("PUUIDs")) {
 
          PUUIDs.connect(this, APIVersion.V4);
 
