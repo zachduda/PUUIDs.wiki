@@ -1,6 +1,4 @@
-# Storing Data
-
-All writes go through a handful of static methods on `PUUIDS`. They need your plugin to be [connected](Getting-Started.md#3-connect-in-onenable) first.
+All writes go through a handful of static methods on `PUUIDS`. They need your plugin to be [connected](Getting-Started#3-connect-in-onenable) first.
 
 ## `set`
 
@@ -24,13 +22,13 @@ PUUIDS.set(this, uuid, "Title", "The Brave");
 PUUIDS.set(this, uuid, "Kits.Starter.Last-Claim", System.currentTimeMillis());
 ```
 
-`set` doesn't touch the disk. It puts the write in PUUIDs' save queue and returns straight away, which makes it safe and cheap to call from the main thread, or from any other thread. The write reaches the file a short time later (half a second with default settings). See [How Saving Works](How-Saving-Works.md) for what that means for your code.
+`set` doesn't touch the disk. It puts the write in PUUIDs' save queue and returns straight away, which makes it safe and cheap to call from the main thread, or from any other thread. The write reaches the file a short time later (half a second with default settings). See [How Saving Works](How-Saving-Works) for what that means for your code.
 
 ### The return value
 
 `set` returns an `int` **task id**:
 
-- A positive number means the write was queued. PUUIDs fires a [`TimerSaved`](Events.md#timersaved) event with the same id once it is on disk.
+- A positive number means the write was queued. PUUIDs fires a [`TimerSaved`](Events#timersaved) event with the same id once it is on disk.
 - `0` means the write was rejected and nothing was queued. That happens when your plugin isn't connected, or when `plugin`, `uuid` or `path` is `null`.
 
 Ids count up from 1 and start again when the server restarts, so don't store them.
@@ -129,7 +127,7 @@ The remove helpers take out the first matching entry. All four return a task id.
 > // The file ends up with [B]
 > ```
 >
-> To make several changes, build the list yourself and call `set` once. If players can trigger changes in quick succession, keep the list in memory (see [Patterns](Patterns.md#cache-values-for-online-players)).
+> To make several changes, build the list yourself and call `set` once. If players can trigger changes in quick succession, keep the list in memory (see [Patterns](Patterns#cache-values-for-online-players)).
 
 ## Locations
 
@@ -178,18 +176,18 @@ public void onEnable() {
 
 - It only works during startup, while connections are accepted. Later calls return `false`.
 - It reads every player file on the calling thread, which slows startup on servers with a lot of players.
-- It queues one write per player that needs the default. The queue saves a limited number of writes per run (see [How Saving Works](How-Saving-Works.md#timing-and-throughput)), so thousands of defaults take a while to land.
+- It queues one write per player that needs the default. The queue saves a limited number of writes per run (see [How Saving Works](How-Saving-Works#timing-and-throughput)), so thousands of defaults take a while to land.
 - It returns `true` when it has finished queuing, even if no file needed a default.
 
-Often you don't need stored defaults at all: treat a missing value as the default when you read it. [Reading Data](Reading-Data.md#telling-missing-values-apart) shows how.
+Often you don't need stored defaults at all: treat a missing value as the default when you read it. [Reading Data](Reading-Data#telling-missing-values-apart) shows how.
 
 ## Things to avoid
 
 - **Writing for a player who has never joined.** PUUIDs creates a file that has your data but not the player's details, and deletes it as invalid at the next startup. Check `PUUIDS.hasFile(uuid)` first.
-- **Relying on data outliving the inactivity clean-up.** By default PUUIDs deletes the file of anyone who hasn't played for 365 days, including every plugin's data in it. Server owners can change or disable this (see [Server Owners](Server-Owners.md#inactivity-clean-up)).
+- **Relying on data outliving the inactivity clean-up.** By default PUUIDs deletes the file of anyone who hasn't played for 365 days, including every plugin's data in it. Server owners can change or disable this (see [Server Owners](Server-Owners#inactivity-clean-up)).
 
 ## Saving on shutdown
 
 Calling `set` from your `onDisable` is fine. Plugins that depend on PUUIDs are disabled before PUUIDs, and when PUUIDs shuts down it saves everything still in the queue.
 
-Next: [Reading Data](Reading-Data.md)
+Next: [Reading Data](Reading-Data)
