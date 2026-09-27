@@ -1,5 +1,3 @@
-# Reading Data
-
 Reads mirror the `getConfig()` getters, with your plugin and the player's UUID added in front of the path.
 
 ```java
