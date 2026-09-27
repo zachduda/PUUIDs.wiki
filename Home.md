@@ -1,40 +1,79 @@
-# Welcome to PUUIDs!
-**PUUIDs is the fastest, easiest per-player file system 'around! The best part about it? No boilerplate, no clean-up, and 100% thread safe read/writing without the hassle.**
+# PUUIDs Documentation
 
-Lots of developers waste their time making a file system for each of their plugins. Maintaining this code within your own projects is time consuming, and requires lots of valuable resources for each write cycle made to a database.
+PUUIDs is a Spigot, Paper and Folia plugin that gives other plugins a shared per-player data store. Your plugin calls `PUUIDS.set(...)` to save a value and `PUUIDS.getX(...)` to read it back. PUUIDs handles the files: one YAML file per player, written off the main thread through a save queue, with an optional MySQL mirror.
 
-## Why PUUIDs?
-| Features      | Synchronous   | Asynchronous  | PUUIDs        |
-| ------------- | ------------- | ------------- | ------------- |
-| Low Latency Read/Writes   | ✅            | ❌             | ✅            |
-| Overwrite Safe | ✅  | ❌   | ✅  |
-| Preserves Order | ✅ | ❌   | ✅  |
-| Assigns Task IDs | ✅  | ❌   | ✅  |
-| Multithread Saving (Better TPS) | ❌  | ✅    | ✅  |
-| Intuitive API | ❌  | ❌   | ✅  |
-| Per-Player Defaults | ❌  | ❌   | ✅  |
-| Smart Queuing System | ❌  | ❌   | ✅  |
+These pages are written for plugin developers who know Java and the basics of the Bukkit API. If you run a server and just want to configure PUUIDs, go to [Server Owners](Server-Owners.md).
 
+## Contents
 
-**Looking for more documentation?** Try looking at the Java-Docs for a better run through: **[PUUIDs.java](https://github.com/zachduda/PUUIDs/blob/master/src/com/zachduda/puuids/api/PUUIDS.java)**
+**Start here**
 
-### How does it work?
-PUUIDs works by taking all requests to save a file and organizing it into a neat queue. This queue runs on an asynchronous timer that is kept off the main game thread to avoid lagging the server. Each time the timer passes around (usually once every second), a handful of saves will be written to the file. Each plugin has their data stored separately, and each file is saved per user.
+- [Getting Started](Getting-Started.md): add the dependency, declare it in `plugin.yml`, and connect your plugin.
+- [Storing Data](Storing-Data.md): `set`, paths, supported types, lists, locations and defaults.
+- [Reading Data](Reading-Data.md): the typed getters, what they return when nothing is saved, and bulk lookups.
+- [Player Info](Player-Info.md): the UUID, username, IP, last seen time and play time PUUIDs records for every player.
 
-The basics are connecting, getting, and setting.
+**Going deeper**
 
-First you must connect your plugin to the API right on startup with `PUUIDs.connect(this, PUUIDs.APIVersion.V4)`
-After this, you can now start using the API in your plugin!
+- [How Saving Works](How-Saving-Works.md): the save queue, its timing, and the one rule you need to design around.
+- [Events](Events.md): every event PUUIDs fires, and which thread it arrives on.
+- [Patterns and Examples](Patterns.md): caching online players, first-join setup, leaderboards, and a complete example plugin.
+- [MySQL](MySQL.md): the optional database mirror, its schema, and multi-server setups.
 
-The PUUIDs.get function tries to mimic that of the getConfig() function. The usage is pretty much the same, but instead of just a path there are a few extra parameters: `PUUIDs.getString(this, PLAYERS_UUID_AS_STRING, path)`
+**Reference**
 
-The PUUIDs.set function is nearly identical to that of the getConfig() function but with the extra parameters mentioned above: `PUUIDs.set(this, PLAYERS_UUID_AS_STRING, path, value)`
+- [API Reference](API-Reference.md): every public method on one page.
+- [Server Owners](Server-Owners.md): installation, `config.yml`, commands and permissions.
+- [Troubleshooting](Troubleshooting.md): common errors and how to fix them.
 
-### Here are some helpful examples
-* [Default Player Data](https://github.com/zachduda/PUUIDs/wiki/Default-Player-Data)
-* [Setting Your Own Data](https://github.com/zachduda/PUUIDs/wiki/Start-Setting-Data)
-* [Getting Data](https://github.com/zachduda/PUUIDs/wiki/Getting-Data)
+## At a glance
 
-***
+```java
+import com.zachduda.puuids.api.PUUIDS;
+import com.zachduda.puuids.api.PUUIDS.APIVersion;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
-**This wiki is still under construction and is still lacking lots of documentation. Feel free to make any contributions to the wiki to help me document it better!**
+public final class MyPlugin extends JavaPlugin {
+
+    @Override
+    public void onEnable() {
+        // Register with PUUIDs. This has to happen in onEnable.
+        PUUIDS.connect(this, APIVersion.V4);
+    }
+
+    public void setChatSounds(Player player, boolean enabled) {
+        // Queued, then written to the player's file off the main thread.
+        PUUIDS.set(this, player.getUniqueId().toString(), "Settings.Chat-Sounds", enabled);
+    }
+
+    public boolean hasChatSounds(Player player) {
+        return PUUIDS.getBoolean(this, player.getUniqueId().toString(), "Settings.Chat-Sounds");
+    }
+}
+```
+
+After `setChatSounds` runs, that player's file (`plugins/PUUIDs/Data/<uuid>.yml`) looks something like this:
+
+```yaml
+UUID: 6191ff85-e092-4e9a-94bd-63df409c2079
+Username: zach_attack
+IP: 203.0.113.7
+Last-On: 1758990000000
+Time-Played: 86400
+Plugins:
+  MYPLUGIN:
+    Settings:
+      Chat-Sounds: true
+```
+
+The top five keys belong to PUUIDs and are kept up to date for every player automatically. Everything your plugin saves goes under `Plugins.<YOUR PLUGIN NAME>`, so plugins can never overwrite each other's data.
+
+> [!IMPORTANT]
+> Writes are queued and land on disk a moment later, but reads go straight to the file. A read immediately after a write can still return the old value. Read [How Saving Works](How-Saving-Works.md) before you build anything that increments counters or edits lists.
+
+## Getting help
+
+- Join the developer Discord at <https://zachduda.com/discord> and ask away.
+- Found a bug? Open an issue using the bug report template on GitHub.
+- Browse the source of the API itself in [`PUUIDS.java`](../src/com/zachduda/puuids/api/PUUIDS.java).
