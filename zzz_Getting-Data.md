@@ -1,3 +1,6 @@
+> [!WARNING]  
+> **This documentation is very old, and may not apply to the latest versions of PUUIDs anymore.**
+
 Retrieving data from PUUIDs is extremely easy and familiar! Why? Because it's nearly identical to the functions that you use with getConfig(). 
 
 To access data, you do not have to use the PUUIDS.connect() handshake mentioned in the "[Setting Player Data](https://github.com/zachduda/PUUIDs/wiki/Start-Setting-Data#handshake)" page, HOWEVER it is highly recommended that you do so anyways.
