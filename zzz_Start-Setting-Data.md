@@ -1,3 +1,6 @@
+> [!WARNING]  
+> **This documentation is very old, and may not apply to the latest versions of PUUIDs anymore.**
+
 ## Handshake
 PUUIDs uses a "handshake" from your plugin to confirm that you are reading/writing as your plugin, and not accidentally writing or reading over another plugins data. If you choose to not use the handshake, you will not be able to write any data in PUUIDs. Here's what the handshake looks like:
 ```java
