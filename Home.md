@@ -2,29 +2,29 @@
 
 PUUIDs is a Spigot, Paper and Folia plugin that gives other plugins a shared per-player data store. Your plugin calls `PUUIDS.set(...)` to save a value and `PUUIDS.getX(...)` to read it back. PUUIDs handles the files: one YAML file per player, written off the main thread through a save queue, with an optional MySQL mirror.
 
-These pages are written for plugin developers who know Java and the basics of the Bukkit API. If you run a server and just want to configure PUUIDs, go to [Server Owners](Server-Owners.md).
+These pages are written for plugin developers who know Java and the basics of the Bukkit API. If you run a server and just want to configure PUUIDs, go to [Server Owners](Server-Owners).
 
 ## Contents
 
 **Start here**
 
-- [Getting Started](Getting-Started.md): add the dependency, declare it in `plugin.yml`, and connect your plugin.
-- [Storing Data](Storing-Data.md): `set`, paths, supported types, lists, locations and defaults.
-- [Reading Data](Reading-Data.md): the typed getters, what they return when nothing is saved, and bulk lookups.
-- [Player Info](Player-Info.md): the UUID, username, IP, last seen time and play time PUUIDs records for every player.
+- [Getting Started](Getting-Started): add the dependency, declare it in `plugin.yml`, and connect your plugin.
+- [Storing Data](Storing-Data): `set`, paths, supported types, lists, locations and defaults.
+- [Reading Data](Reading-Data): the typed getters, what they return when nothing is saved, and bulk lookups.
+- [Player Info](Player-Info): the UUID, username, IP, last seen time and play time PUUIDs records for every player.
 
 **Going deeper**
 
-- [How Saving Works](How-Saving-Works.md): the save queue, its timing, and the one rule you need to design around.
-- [Events](Events.md): every event PUUIDs fires, and which thread it arrives on.
-- [Patterns and Examples](Patterns.md): caching online players, first-join setup, leaderboards, and a complete example plugin.
-- [MySQL](MySQL.md): the optional database mirror, its schema, and multi-server setups.
+- [How Saving Works](How-Saving-Works): the save queue, its timing, and the one rule you need to design around.
+- [Events](Events): every event PUUIDs fires, and which thread it arrives on.
+- [Patterns and Examples](Patterns): caching online players, first-join setup, leaderboards, and a complete example plugin.
+- [MySQL](MySQL): the optional database mirror, its schema, and multi-server setups.
 
 **Reference**
 
-- [API Reference](API-Reference.md): every public method on one page.
-- [Server Owners](Server-Owners.md): installation, `config.yml`, commands and permissions.
-- [Troubleshooting](Troubleshooting.md): common errors and how to fix them.
+- [API Reference](API-Reference): every public method on one page.
+- [Server Owners](Server-Owners): installation, `config.yml`, commands and permissions.
+- [Troubleshooting](Troubleshooting): common errors and how to fix them.
 
 ## At a glance
 
@@ -70,7 +70,7 @@ Plugins:
 The top five keys belong to PUUIDs and are kept up to date for every player automatically. Everything your plugin saves goes under `Plugins.<YOUR PLUGIN NAME>`, so plugins can never overwrite each other's data.
 
 > [!IMPORTANT]
-> Writes are queued and land on disk a moment later, but reads go straight to the file. A read immediately after a write can still return the old value. Read [How Saving Works](How-Saving-Works.md) before you build anything that increments counters or edits lists.
+> Writes are queued and land on disk a moment later, but reads go straight to the file. A read immediately after a write can still return the old value. Read [How Saving Works](How-Saving-Works) before you build anything that increments counters or edits lists.
 
 ## Getting help
 
