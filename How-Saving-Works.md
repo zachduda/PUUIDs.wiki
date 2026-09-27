@@ -1,5 +1,3 @@
-# How Saving Works
-
 PUUIDs keeps file I/O off the main thread by queuing writes. Understanding the queue helps you avoid the one class of bug that catches people out: reading a value you have only just written.
 
 ```mermaid
