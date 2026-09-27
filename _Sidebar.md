@@ -1,1 +1,1 @@
-This Wiki is still **under construction**. I am working my best to accurately document the API and ensure up to date information for PUUIDs.
+The wiki is still fairly new, not everything may be accurate. Please help report errors or problems!
