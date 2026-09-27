@@ -6,7 +6,7 @@ Everything public in `com.zachduda.puuids.api`. All `PUUIDS` methods are `static
 - `uuid` is the player's UUID as a String, in the form `UUID.toString()` produces.
 - `path` is a `ConfigurationSection` style path such as `"Stats.Kills"`.
 - **Connect** says whether the method needs your plugin to have called [`connect`](#connect) first, and what it does if you haven't.
-- A **task id** is the number returned by a write: positive if the write was queued, `0` if it was rejected. See [`TimerSaved`](Events.md#timersaved).
+- A **task id** is the number returned by a write: positive if the write was queued, `0` if it was rejected. See [`TimerSaved`](Events#timersaved).
 
 ## Connecting
 
@@ -16,7 +16,7 @@ Everything public in `com.zachduda.puuids.api`. All `PUUIDS` methods are `static
 boolean connect(Plugin plugin, PUUIDS.APIVersion version)
 ```
 
-Registers your plugin. Call it once from `onEnable`, with `APIVersion.V4`. Returns `true` on success, or `false` if the startup window has closed, the version is outdated, or this plugin already connected. See [Getting Started](Getting-Started.md#things-to-know-about-connect).
+Registers your plugin. Call it once from `onEnable`, with `APIVersion.V4`. Returns `true` on success, or `false` if the startup window has closed, the version is outdated, or this plugin already connected. See [Getting Started](Getting-Started#things-to-know-about-connect).
 
 ### `PUUIDS.APIVersion`
 
@@ -27,7 +27,7 @@ Registers your plugin. Call it once from `onEnable`, with `APIVersion.V4`. Retur
 
 ## Writing
 
-All writes are [queued](How-Saving-Works.md) and return immediately. They are safe to call from any thread.
+All writes are [queued](How-Saving-Works) and return immediately. They are safe to call from any thread.
 
 | Method | Connect | Returns | Notes |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ All writes are [queued](How-Saving-Works.md) and return immediately. They are sa
 | `setNull(plugin, uuid, path)` | required, else `0` | task id | Removes the value or section at `path`. |
 | `setNull(plugin, uuid)` | required, else `0` | task id | Removes everything your plugin saved for this player. |
 | `setLocation(plugin, uuid, path, Location location)` | required, else `0` | task id of the last value written | Saves `X`, `Y`, `Z`, `Pitch`, `World` and `Yaw`. The location must have a world. |
-| `addToStringList(plugin, uuid, path, String value)` | required, else `0` | task id | Reads the list from disk, appends, and queues the new list. [Not safe for rapid calls.](Storing-Data.md#lists) |
+| `addToStringList(plugin, uuid, path, String value)` | required, else `0` | task id | Reads the list from disk, appends, and queues the new list. [Not safe for rapid calls.](Storing-Data#lists) |
 | `removeFromStringList(plugin, uuid, path, String value)` | required, else `0` | task id | Removes the first match. Same caveat. |
 | `addToIntList(plugin, uuid, path, int value)` | required, else `0` | task id | Same caveat. |
 | `removeFromIntList(plugin, uuid, path, int value)` | required, else `0` | task id | Removes the first match. Same caveat. |
@@ -45,7 +45,7 @@ Every write also returns `0` if `plugin`, `uuid` or `path` is `null`. The path `
 
 ## Reading your plugin's data
 
-Every read loads the player's file from disk on the calling thread. Reads don't see writes that are still [in the queue](How-Saving-Works.md#the-read-after-write-rule).
+Every read loads the player's file from disk on the calling thread. Reads don't see writes that are still [in the queue](How-Saving-Works#the-read-after-write-rule).
 
 | Method | Connect | Returns | When nothing is saved |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ These read every file in the `Data` folder. Run them off the main thread.
 
 ## Player info
 
-Details PUUIDs keeps for every player. None of these need your plugin to be connected. See [Player Info](Player-Info.md).
+Details PUUIDs keeps for every player. None of these need your plugin to be connected. See [Player Info](Player-Info).
 
 | Method | Returns | When unknown |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Details PUUIDs keeps for every player. None of these need your plugin to be conn
 
 ## Events
 
-All in `com.zachduda.puuids.api`. See [Events](Events.md) for details and examples.
+All in `com.zachduda.puuids.api`. See [Events](Events) for details and examples.
 
 | Event | Thread | Methods |
 | --- | --- | --- |
