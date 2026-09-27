@@ -64,11 +64,11 @@ A few details worth copying:
 
 - **`set` is called inside `compute`.** That keeps writes in the same order as the updates, even if two threads change the same balance at once.
 - **The default lives in `read`**, rather than being written to every file up front. New players get it automatically, and there's nothing to migrate if you change it.
-- **Balances stay cached until the server restarts.** If entries were removed when players quit, a player who rejoined before their last write was saved would load the old value from the file. That window is usually half a second, but it grows while saving is [paused](How-Saving-Works.md#timing-and-throughput). One `Integer` per player costs very little, so the simplest fix is to not evict at all.
+- **Balances stay cached until the server restarts.** If entries were removed when players quit, a player who rejoined before their last write was saved would load the old value from the file. That window is usually half a second, but it grows while saving is [paused](How-Saving-Works#timing-and-throughput). One `Integer` per player costs very little, so the simplest fix is to not evict at all.
 
-If you cache something large, such as whole inventories, you'll want to evict when players leave. In that case, only drop a player's entry once the [`TimerSaved`](Events.md#timersaved) event for their last write has arrived.
+If you cache something large, such as whole inventories, you'll want to evict when players leave. In that case, only drop a player's entry once the [`TimerSaved`](Events#timersaved) event for their last write has arrived.
 
-On a network where [MySQL `Sync-On-Join`](MySQL.md#multi-server-networks) brings in changes made on other servers, a cache that outlives a player's session misses those changes. There, reload the value when the player joins and evict it only after the last write has been saved.
+On a network where [MySQL `Sync-On-Join`](MySQL#multi-server-networks) brings in changes made on other servers, a cache that outlives a player's session misses those changes. There, reload the value when the player joins and evict it only after the last write has been saved.
 
 ## Setting up new players
 
@@ -127,7 +127,7 @@ public void showTopCoins(CommandSender sender) {
 }
 ```
 
-This reads each player file twice (once for the name, once for the coins). That's fine for an occasional command. If a leaderboard is shown constantly, compute it on a timer and cache the result, or query the [MySQL mirror](MySQL.md#querying-the-data-yourself) instead.
+This reads each player file twice (once for the name, once for the coins). That's fine for an occasional command. If a leaderboard is shown constantly, compute it on a timer and cache the result, or query the [MySQL mirror](MySQL#querying-the-data-yourself) instead.
 
 ## Folia
 
@@ -229,4 +229,4 @@ Plugins:
     Coins: 150
 ```
 
-Next: [MySQL](MySQL.md)
+Next: [MySQL](MySQL)
