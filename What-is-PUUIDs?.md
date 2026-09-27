@@ -1,5 +1,3 @@
-# PUUIDs Documentation
-
 PUUIDs is a Spigot, Paper and Folia plugin that gives other plugins a shared per-player data store. Your plugin calls `PUUIDS.set(...)` to save a value and `PUUIDS.getX(...)` to read it back. PUUIDs handles the files: one YAML file per player, written off the main thread through a save queue, with an optional MySQL mirror.
 
 These pages are written for plugin developers who know Java and the basics of the Bukkit API. If you run a server and just want to configure PUUIDs, go to [Server Owners](Server-Owners).
