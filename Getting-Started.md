@@ -1,5 +1,3 @@
-# Getting Started
-
 This page takes you from an empty project to a plugin that is connected to PUUIDs and saving data.
 
 ## Requirements
