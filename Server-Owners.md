@@ -70,7 +70,7 @@ Don't reload PUUIDs. It keeps queued changes and play time sessions in memory, a
 
 ## Backups
 
-Either stop the server and copy `plugins/PUUIDs/Data/`, or turn on the [MySQL mirror](MySQL.md) and back up the database.
+Either stop the server and copy `plugins/PUUIDs/Data/`, or turn on the [MySQL mirror](MySQL) and back up the database.
 
 ## config.yml reference
 
@@ -98,7 +98,7 @@ Most settings take effect with `/puuids reload`. `Settings.File-Cleanup`, `Setti
 
 ### MySQL
 
-See [MySQL](MySQL.md) for how the mirror works. Numbers outside the allowed range fall back to the default.
+See [MySQL](MySQL) for how the mirror works. Numbers outside the allowed range fall back to the default.
 
 | Key | Default | Meaning |
 | --- | --- | --- |
@@ -141,4 +141,4 @@ PUUIDs stores each player's username, last IP address, last seen time and play t
 2. Run `/puuids debug` from the console.
 3. Open an issue on GitHub with the output, or ask in the Discord at <https://zachduda.com/discord>.
 
-Next: [Troubleshooting](Troubleshooting.md)
+Next: [Troubleshooting](Troubleshooting)
